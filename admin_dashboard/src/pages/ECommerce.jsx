@@ -1,5 +1,5 @@
 
-const ECommerce = () => {
+const Ecommerce = () => {
     return (
         <div>
             
@@ -7,4 +7,4 @@ const ECommerce = () => {
     );
 };
 
-export default ECommerce;
+export default Ecommerce;

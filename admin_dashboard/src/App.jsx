@@ -1,15 +1,19 @@
 import './App.css';
-import {NavBar , Footer , Sidebar,ThemeSetting} from './components'
-import {ECommerce , Orders, Calendar, Employees , Stacked ,Pyramid , Customers, Kanban,Area, Bar, Pie, Financial, ColorPicker,ColorMapping, Editor , Line} from './pages';
+import {Navbar , Footer , Sidebar,ThemeSetting} from './components'
+import {Ecommerce , Orders, Calendar, Employees , Stacked ,Pyramid , Customers, Kanban,Area, Bar, Pie, Financial, ColorPicker,ColorMapping, Editor , Line} from './pages';
 
 import { useEffect } from 'react';
 import {BrowserRouter , Routes , Route} from 'react-router-dom';
 import {FiSettings} from 'react-icons/fi';
 import {TooltipComponent} from '@syncfusion/ej2-react-popups';
 
+import { useStateContext } from './contexts/ContextProvider';
+
 const App = () => {
 
-    const activeMenu = true;
+    // const activeMenu = true;
+
+    const {activeMenu} = useStateContext();
 
     return (
         <div>
@@ -35,15 +39,15 @@ const App = () => {
                         `dark:bg-main-bg bg-main-bg min-h-screen w-full ${activeMenu ? 'md:ml-72' : 'flex-2'}`                   
                     }>
                         <div className = 'fixed md:static bg-main-bg dark:bg-main-dark-bg navbar w-full'>
-                            <NavBar/>
+                            <Navbar/>
                         </div>
                     </div>
 
                     <div>
                         <Routes>
                             {/* DashBoard  */}
-                            <Route path='/' element={<ECommerce/>} />
-                            <Route path='/ecomerce' element={<ECommerce/>} />
+                            <Route path='/' element={<Ecommerce/>} />
+                            <Route path='/ecommerce' element={<Ecommerce/>} />
 
                             {/* Pages */}
                             <Route path='/orders' element={<Orders/> } />
